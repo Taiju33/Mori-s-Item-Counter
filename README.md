@@ -1,24 +1,54 @@
 # Mori's Item Counter
 
-メインハンドに持っているアイテムの総所持数を画面左上にリアルタイム表示する、クライアント用Modです。
-建築中のブロック残量や、素材収集中の所持数を確認できます。
+[English](README.en.md) | **日本語**
+
+メインハンドに持っているアイテムの総所持数を表示する、Minecraft Forge用のクライアントModです。建築中のブロック残量や、素材収集中の所持数を確認できます。
+
+![石129個を2スタックと余り1個で表示する日本語HUD](docs/verification/hud-ja-jp.png)
 
 ## 対応環境
 
-- Minecraft Java Edition **1.21.11**
-- Minecraft Forge **61.2.4**（ビルド対象）
-- Java **21**
+| 項目 | バージョン |
+| --- | --- |
+| Minecraft Java Edition | 1.21.11 |
+| Minecraft Forge | 61.2.4でビルド・動作確認済み |
+| Java | 21 |
 
-既存のForge MDKを使用しています。Fabric版ではないため、`fabric.mod.json`は使用しません。
-クライアントだけに導入します。サーバーへの導入は不要です。
+クライアントに導入します。サーバーへの導入は不要です。このプロジェクトはForge用で、Fabric版は含まれていません。
+
+## 機能
+
+- メインハンドに持っているアイテムを取得します。
+- インベントリ内の同じアイテムを集計します。
+- アイコンとアイテム名を表示し、カスタム名も反映します。
+- 総所持数を表示します。
+- 総数を満スタック数と余りに換算します。
+- 毎描画フレームで最新のクライアントインベントリから更新します。
+- メインハンドが素手の場合は自動的に非表示にします。
+- 日本語と英語に対応します。
+- 変更可能なキーで表示を切り替え、再起動後も表示状態を維持します。
+
+## ダウンロード・導入方法
+
+**[GitHub ReleasesからJARファイルをダウンロード](https://github.com/Taiju33/Mori-s-Item-Counter/releases/latest)**
+
+Modを利用する場合は、公開済みのJARファイルをダウンロードしてMinecraftに導入するだけで使用できます。リポジトリのクローンやビルドは不要です。
+
+1. Minecraft 1.21.11にForge 61.2.4を導入します。
+2. [GitHub Releases](https://github.com/Taiju33/Mori-s-Item-Counter/releases/latest)を開き、Minecraft 1.21.11に対応するリリースの**Assets**を展開します。
+3. Assets内の`.jar`ファイルをダウンロードします。バージョン1.0.0の場合は`moris_item_counter-1.0.0.jar`です。
+4. ダウンロードしたJARを、Forgeで使用するMinecraft環境の`mods`フォルダーにコピーします。
+5. Forgeの起動構成でMinecraftを起動し、ワールドに入ります。アイテムを持つとカウンターが表示され、**Iキー**で表示を切り替えられます。
+
+導入に使用するのは**Assets**内の`.jar`ファイルです。GitHubが表示する**Source code (zip)**・**Source code (tar.gz)**は開発用のソース一式です。ダウンロードしたJARは解凍せず、そのまま`mods`に配置してください。
 
 ## 使い方
 
-1. アイテムをメインハンドに持つと、アイコン・アイテム名・総所持数・スタック換算数を表示します。
-2. **Iキー**で表示を切り替えます。「設定 → 操作設定 → キー割り当て → Mori's Item Counter」から変更できます。
-3. Minecraftの言語設定に応じて日本語・英語を切り替えます。他の言語では英語にフォールバックします。
+アイテムをメインハンドに持つと、画面左上にカウンターを表示します。**Iキー**で表示・非表示を切り替えます。
 
-表示例（石を130個所持、最大スタック数64の場合）:
+キーは「**設定 → 操作設定 → キー割り当て → Mori's Item Counter → アイテムカウンターの表示切替**」から変更できます。
+
+表示例（石130個、最大スタック数64の場合）:
 
 ```text
 石
@@ -26,64 +56,100 @@
 2スタック + 2個
 ```
 
-- 集計対象: ホットバー9枠、メインインベントリ27枠、オフハンド、装備欄。手持ち分を二重加算しません。
-- 同じアイテムIDを合算します。名前・耐久値・エンチャントなどの違いは区別しません。
-- チェスト、エンダーチェスト、シュルカーボックスやバンドルの中身、クラフト欄、カーソルで持ち上げたアイテムは対象外です。
-- スタック表示は満スタック数と余りの換算です。実際に使用中のスロット数ではありません。16個スタック・スタック不可のアイテムにも対応します。
-- 毎描画フレームでクライアントの最新インベントリを読み取ります。マルチプレイではサーバーから同期された内容を表示します。
-- 素手、F1によるHUD非表示、画面を開いている間、死亡時、観戦中は非表示になります。
-- 表示状態は `config/moris_item_counter-client.toml` の `hudVisible` に保存され、再起動後も維持されます。
+HUDはMinecraftの言語設定に従います。日本語・英語の翻訳を含み、その他の言語ではModの表示文言が英語にフォールバックします。
 
-## ビルド・起動（Windows / PowerShell）
+表示状態は`config/moris_item_counter-client.toml`の`hudVisible`に保存します。画面を開いている間、F1によるHUD非表示中、観戦中、死亡中もカウンターを非表示にします。チャット入力中にIキーを押しても表示状態は切り替わりません。
+
+## スクリーンショット
+
+![Mori's Item Counterで石129個を表示したゲーム内画面](Screenshots/Item-Counter.png)
+
+## 集計ルール
+
+| 項目 | 動作 |
+| --- | --- |
+| 集計するスロット | ホットバー、メインインベントリ、オフハンド、装備欄 |
+| 同一アイテムの判定 | 同じアイテムIDを合算し、カスタム名・耐久値・エンチャントの違いは区別しません |
+| 集計しない内容 | チェスト、エンダーチェスト、シュルカーボックスやバンドルの中身、クラフト欄、カーソルで持ち上げたアイテム |
+| スタック表示 | 手持ちアイテムの最大スタック数を使った満スタック数と余りで、使用中のスロット数ではありません |
+| 最大スタック数の違い | 16個スタック、スタック不可のアイテムにも対応します |
+| 更新 | クライアントの最新インベントリを使用します。サーバー接続時はインベントリの同期内容に従います |
+
+メインハンドのアイテムもインベントリに含まれるため、二重加算しません。収納アイテム自体は集計できますが、その中身は調べません。
+
+## 開発者向け: ビルド・起動
+
+Modの改修やソースからのビルドを行う場合は、Java 21を用意し、プロジェクトのルートフォルダーで実行してください。
+
+Windows / PowerShell:
 
 ```powershell
 .\gradlew.bat build
 .\gradlew.bat runClient
 ```
 
-生成ファイル: `build/libs/moris_item_counter-1.0.0.jar`
-Forgeを導入したMinecraft環境の `mods` フォルダーにコピーして起動します。
+macOS / Linux / Bash:
 
-`build`には集計の自動テストも含まれます。個別に実行する場合は `.\gradlew.bat verifyItemCounter` を使用してください。
-実際のMinecraftインベントリを使い、二重加算防止、別アイテムの除外、オフハンド、装備、名前・耐久値の違い、内容変更、素手、最大スタック数64・16・1、満杯のインベントリを検証します。
-HUDの見た目やキー操作については、以下のゲーム内確認手順で確認してください。
-
-## 構成
-
-```text
-src/main/
-├── java/com/mori/itemcounter/
-│   ├── ItemCounterClient.java
-│   ├── ItemCounterConfig.java
-│   ├── hud/ItemCounterHud.java
-│   └── service/ItemCountService.java
-└── resources/
-    ├── META-INF/mods.toml
-    ├── pack.mcmeta
-    └── assets/moris_item_counter/
-        ├── icon.png
-        └── lang/
-            ├── en_us.json
-            └── ja_jp.json
+```bash
+bash ./gradlew build
+bash ./gradlew runClient
 ```
 
-## ゲーム内確認手順
+生成ファイル: `build/libs/moris_item_counter-1.0.0.jar`
 
-2026-12-11に開発用クライアントで実行確認を行いました。結果と未検証の範囲、英語・日本語のスクリーンショットは[ゲーム内動作確認記録](docs/verification/README.md)を参照してください。
+`build`には集計の自動テストも含まれます。Windowsでテストだけを実行する場合:
 
-1. 石をホットバーに64個、別のホットバー枠に64個、メインインベントリに2個置き、石を選択します。合計130個・2スタック+2個になることを確認します。
-2. 石を設置・回収・ドロップし、総数が追従することを確認します。別のアイテムへ持ち替え、名前と総数が切り替わることを確認します。
-3. 石の一部をオフハンドへ移し、総数が変わらないことを確認します。チェストへ移した場合は減ることを確認します。
-4. エンダーパール17個で1スタック+1個、剣2本で2スタック+0個になることを確認します。名前や耐久値が異なる同種アイテムも合算されることを確認します。
-5. 素手・F1・観戦・死亡・メニュー表示で非表示になり、通常のプレイに戻ると表示されることを確認します。
-6. Iキーで表示を切り替え、キー再割り当て・再起動後の状態保存も確認します。チャット入力中にIを打っても切り替わらないことを確認します。
-7. 言語設定を日本語／English (US)に変更し、HUD・操作設定・切替メッセージが翻訳されることを確認します。
-8. GUIスケールとウィンドウサイズを変更し、長いアイテム名が画面幅に収まることを確認します。
+```powershell
+.\gradlew.bat verifyItemCounter
+```
 
-## English
+macOS・Linuxでは`bash ./gradlew verifyItemCounter`を使用してください。
 
-A client-only Forge mod that shows the name, total inventory count, and stack equivalents of the item in your main hand. Press **I** to toggle the HUD; rebind it in Controls. Includes English and Japanese translations. Counts the hotbar, main inventory, offhand, and equipment by item ID, without counting nested containers. Requires Minecraft 1.21.11, Forge 61.2.4, and Java 21.
+実際のMinecraftインベントリを使い、二重加算防止、別アイテムの除外、オフハンド・装備欄、カスタム名・耐久値の違い、内容変更、素手、最大スタック数64・16・1、満杯のインベントリを検証します。
+
+### ダウンロード用JARの公開
+
+プロジェクトをビルドし、生成した`build/libs/moris_item_counter-1.0.0.jar`を[GitHub Release](https://github.com/Taiju33/Mori-s-Item-Counter/releases)の添付ファイルとして追加して、リリースを公開します。リリースノートには対応するMinecraft・Forgeのバージョンを記載してください。上記のダウンロードリンクは最新の公開済みリリースを指すため、利用者がダウンロードできるようJARを添付する必要があります。
+
+## プロジェクト構成
+
+```text
+src/
+├── main/
+│   ├── java/com/mori/itemcounter/
+│   │   ├── ItemCounterClient.java
+│   │   ├── ItemCounterConfig.java
+│   │   ├── hud/ItemCounterHud.java
+│   │   └── service/ItemCountService.java
+│   └── resources/
+│       ├── META-INF/mods.toml
+│       ├── pack.mcmeta
+│       └── assets/moris_item_counter/
+│           ├── icon.png
+│           └── lang/
+│               ├── en_us.json
+│               └── ja_jp.json
+└── test/java/com/mori/itemcounter/service/
+    └── ItemCountServiceChecks.java
+```
+
+## 動作確認
+
+2026年12月11日に、開発用クライアントのシングルプレイで確認しました。石130個からドロップ後の129個への更新、オフハンドの集計、素手での非表示、持ち替え、エンダーパール17個の「1スタック＋1個」への換算、日本語・英語表示、I・F1キーによる表示切替、チャット入力、再起動後の表示状態の維持を確認済みです。
+
+詳細とスクリーンショットは[ゲーム内動作確認記録](docs/verification/README.md)を参照してください。マルチプレイ、他Modとの併用、実際のキー再割り当て、GUIスケール変更、死亡・観戦中の動作はゲーム内操作では未検証です。
+
+追加の手動確認手順:
+
+1. 石130個をホットバーとメインインベントリに分けて置き、石を選択します。合計130個・2スタック＋2個になることを確認します。
+2. 石を設置・回収・ドロップして総数の更新を確認します。別のアイテムへ持ち替え、名前と総数が切り替わることも確認します。
+3. 石をオフハンドへ移して総数が変わらないこと、チェストへ移すと減ることを確認します。
+4. エンダーパール17個と剣2本を確認します。名前や耐久値が異なる同種アイテムも合算されることを確認します。
+5. 素手・F1・メニュー・死亡・観戦で非表示になり、通常のプレイに戻ると表示されることを確認します。
+6. Iキーでの切替、キー再割り当て、再起動後の状態保存を確認します。チャット入力で表示状態が変わらないことも確認します。
+7. 言語をEnglish (US)・日本語に切り替え、HUD・キー割り当ての説明・切替メッセージを確認します。
+8. GUIスケールとウィンドウサイズを変更し、長いアイテム名が表示可能な幅に収まることを確認します。
 
 ## ライセンス
 
-本Modのコード・独自アセットは All Rights Reserved（`LICENSE`）。Forge MDK由来のライセンスは `LICENSE.txt` を参照してください。
+本Modの独自コード・アセットは**All Rights Reserved**です。[LICENSE](LICENSE)を参照してください。Forge MDK由来のファイルには、それぞれのライセンスが適用されます。[LICENSE.txt](LICENSE.txt)を参照してください。
