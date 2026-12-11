@@ -1,0 +1,8 @@
+{
+  "key.category.moris_item_counter.main": "Mori's Item Counter",
+  "key.moris_item_counter.toggle": "アイテムカウンターの表示切替",
+  "hud.moris_item_counter.total": "合計: %s個",
+  "hud.moris_item_counter.stacks": "%sスタック + %s個",
+  "message.moris_item_counter.enabled": "アイテムカウンター: 表示",
+  "message.moris_item_counter.disabled": "アイテムカウンター: 非表示"
+}

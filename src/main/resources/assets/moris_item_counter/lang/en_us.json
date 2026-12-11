@@ -1,0 +1,8 @@
+{
+  "key.category.moris_item_counter.main": "Mori's Item Counter",
+  "key.moris_item_counter.toggle": "Toggle item counter",
+  "hud.moris_item_counter.total": "Total: %s items",
+  "hud.moris_item_counter.stacks": "%s stacks + %s items",
+  "message.moris_item_counter.enabled": "Item counter: ON",
+  "message.moris_item_counter.disabled": "Item counter: OFF"
+}
