@@ -1,6 +1,12 @@
 {
   "key.category.moris_item_counter.main": "Mori's Item Counter",
   "key.moris_item_counter.toggle": "アイテムカウンターの表示切替",
+  "key.moris_item_counter.position": "アイテムカウンターの表示位置変更",
+  "hud.moris_item_counter.position.top_left": "左上",
+  "hud.moris_item_counter.position.top_right": "右上",
+  "hud.moris_item_counter.position.bottom_left": "左下",
+  "hud.moris_item_counter.position.bottom_right": "右下",
+  "message.moris_item_counter.position": "アイテムカウンターの表示位置: %s",
   "hud.moris_item_counter.total": "合計: %s個",
   "hud.moris_item_counter.stacks": "%sスタック + %s個",
   "message.moris_item_counter.enabled": "アイテムカウンター: 表示",

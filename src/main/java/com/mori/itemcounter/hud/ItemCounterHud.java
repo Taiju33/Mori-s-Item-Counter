@@ -9,9 +9,9 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.client.gui.overlay.ForgeLayer;
 
-/** 画面左上に、アイテム名・総所持数・スタック換算数の3行を描画する。 */
+/** 選択された画面の隅に、アイテム名・総所持数・スタック換算数の3行を描画する。 */
 public final class ItemCounterHud implements ForgeLayer {
-    /** 画面の左端・上端からパネルまでの余白。単位はGUI座標。 */
+    /** 画面の端からパネルまでの余白。単位はGUI座標。 */
     private static final int MARGIN = 6;
 
     /** パネル内の余白。 */
@@ -62,17 +62,22 @@ public final class ItemCounterHud implements ForgeLayer {
         int width = PADDING * 2 + ICON_SPACE + textWidth;
         int height = PADDING * 2 + lineHeight * lines.length - 2;
 
+        // 現在の画面とパネルの大きさから、選択された隅への配置を毎回計算する。
+        var position = ItemCounterConfig.HUD_POSITION.get();
+        int x = position.x(graphics.guiWidth(), width, MARGIN);
+        int y = position.y(graphics.guiHeight(), height, MARGIN);
+
         // 半透明の背景と左端のアクセント線を描画する。色はアルファ値を含むARGB形式。
-        graphics.fill(MARGIN, MARGIN, MARGIN + width, MARGIN + height, 0xB0101820);
-        graphics.fill(MARGIN, MARGIN, MARGIN + 2, MARGIN + height, 0xFF78D99B);
+        graphics.fill(x, y, x + width, y + height, 0xB0101820);
+        graphics.fill(x, y, x + 2, y + height, 0xFF78D99B);
 
         // 16×16のアイコンを、パネルの高さに対して中央へ配置する。
-        graphics.renderItem(heldItem, MARGIN + PADDING, MARGIN + (height - 16) / 2);
+        graphics.renderItem(heldItem, x + PADDING, y + (height - 16) / 2);
 
         // 長い文字列は表示幅で切り詰め、言語の表示順序に従って描画する。総数の行だけ緑色にする。
         for (int i = 0; i < lines.length; i++) {
             graphics.drawString(font, Language.getInstance().getVisualOrder(font.substrByWidth(lines[i], textWidth)),
-                    MARGIN + PADDING + ICON_SPACE, MARGIN + PADDING + i * lineHeight,
+                    x + PADDING + ICON_SPACE, y + PADDING + i * lineHeight,
                     i == 1 ? 0xFF9DE6B5 : 0xFFFFFFFF);
         }
     }

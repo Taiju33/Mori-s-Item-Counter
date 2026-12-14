@@ -85,13 +85,21 @@ def verifyItemCounter = tasks.register('verifyItemCounter', JavaExec) {
     }
 }
 
+def verifyHudPosition = tasks.register('verifyHudPosition', JavaExec) {
+    group = 'verification'
+    description = 'Checks all HUD corners, resizing, panel widths, and position cycling.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.mori.itemcounter.hud.HudPositionChecks'
+}
+
 tasks.named('check').configure {
-    dependsOn verifyItemCounter
+    dependsOn verifyItemCounter, verifyHudPosition
 }
 
 tasks.named('test', Test).configure {
     // The executable checks above are the test runner; no JUnit dependency is needed.
-    dependsOn verifyItemCounter
+    dependsOn verifyItemCounter, verifyHudPosition
     failOnNoDiscoveredTests = false
 }
 
