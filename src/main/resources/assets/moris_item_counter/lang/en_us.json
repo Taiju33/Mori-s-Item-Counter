@@ -1,6 +1,12 @@
 {
   "key.category.moris_item_counter.main": "Mori's Item Counter",
   "key.moris_item_counter.toggle": "Toggle item counter",
+  "key.moris_item_counter.position": "Change item counter position",
+  "hud.moris_item_counter.position.top_left": "Top left",
+  "hud.moris_item_counter.position.top_right": "Top right",
+  "hud.moris_item_counter.position.bottom_left": "Bottom left",
+  "hud.moris_item_counter.position.bottom_right": "Bottom right",
+  "message.moris_item_counter.position": "Item counter position: %s",
   "hud.moris_item_counter.total": "Total: %s items",
   "hud.moris_item_counter.stacks": "%s stacks + %s items",
   "message.moris_item_counter.enabled": "Item counter: ON",

@@ -27,6 +27,7 @@
 - メインハンドが素手の場合は自動的に非表示にします。
 - 日本語と英語に対応します。
 - 変更可能なキーで表示を切り替え、再起動後も表示状態を維持します。
+- HUDの表示位置を左上・右上・左下・右下から選択でき、再起動後も維持します。
 
 ## ダウンロード・導入方法
 
@@ -36,7 +37,7 @@ Modを利用する場合は、公開済みのJARファイルをダウンロー�
 
 1. Minecraft 1.21.11にForge 61.2.4を導入します。
 2. [GitHub Releases](https://github.com/Taiju33/Mori-s-Item-Counter/releases/latest)を開き、Minecraft 1.21.11に対応するリリースの**Assets**を展開します。
-3. Assets内の`.jar`ファイルをダウンロードします。バージョン1.0.0の場合は`moris_item_counter-1.0.0.jar`です。
+3. Assets内の`.jar`ファイルをダウンロードします。バージョン1.0.1の場合は`moris_item_counter-1.0.1.jar`です。
 4. ダウンロードしたJARを、Forgeで使用するMinecraft環境の`mods`フォルダーにコピーします。
 5. Forgeの起動構成でMinecraftを起動し、ワールドに入ります。アイテムを持つとカウンターが表示され、**Iキー**で表示を切り替えられます。
 
@@ -44,9 +45,11 @@ Modを利用する場合は、公開済みのJARファイルをダウンロー�
 
 ## 使い方
 
-アイテムをメインハンドに持つと、画面左上にカウンターを表示します。**Iキー**で表示・非表示を切り替えます。
+アイテムをメインハンドに持つと、選択した位置にカウンターを表示します。初期位置は左上です。**Iキー**で表示・非表示を切り替えます。
 
-キーは「**設定 → 操作設定 → キー割り当て → Mori's Item Counter → アイテムカウンターの表示切替**」から変更できます。
+**Oキー**を押すたびに、表示位置が「**左上 → 右上 → 左下 → 右下 → 左上**」の順に切り替わります。画面サイズ・GUIスケールやアイテム名の長さが変わっても、選択した隅に合わせて配置します。
+
+キーは「**設定 → 操作設定 → キー割り当て → Mori's Item Counter**」の「**アイテムカウンターの表示切替**」「**アイテムカウンターの表示位置変更**」から変更できます。
 
 表示例（石130個、最大スタック数64の場合）:
 
@@ -58,7 +61,16 @@ Modを利用する場合は、公開済みのJARファイルをダウンロー�
 
 HUDはMinecraftの言語設定に従います。日本語・英語の翻訳を含み、その他の言語ではModの表示文言が英語にフォールバックします。
 
-表示状態は`config/moris_item_counter-client.toml`の`hudVisible`に保存します。画面を開いている間、F1によるHUD非表示中、観戦中、死亡中もカウンターを非表示にします。チャット入力中にIキーを押しても表示状態は切り替わりません。
+表示状態は`config/moris_item_counter-client.toml`の`hudVisible`、表示位置は`hudPosition`に保存し、再起動後も維持します。ゲーム終了中に設定ファイルを編集して位置を指定することもできます。
+
+| `hudPosition`の値 | 表示位置 |
+| --- | --- |
+| `TOP_LEFT` | 左上（初期値） |
+| `TOP_RIGHT` | 右上 |
+| `BOTTOM_LEFT` | 左下 |
+| `BOTTOM_RIGHT` | 右下 |
+
+画面を開いている間、F1によるHUD非表示中、観戦中、死亡中もカウンターを非表示にします。チャット入力中にI・Oキーを押しても表示状態や表示位置は切り替わりません。
 
 ## スクリーンショット
 
@@ -95,21 +107,24 @@ bash ./gradlew build
 bash ./gradlew runClient
 ```
 
-生成ファイル: `build/libs/moris_item_counter-1.0.0.jar`
+生成ファイル: `build/libs/moris_item_counter-1.0.1.jar`
 
-`build`には集計の自動テストも含まれます。Windowsでテストだけを実行する場合:
+`build`には集計とHUD配置の自動テストも含まれます。Windowsでテストだけを実行する場合:
 
 ```powershell
 .\gradlew.bat verifyItemCounter
+.\gradlew.bat verifyHudPosition
 ```
 
-macOS・Linuxでは`bash ./gradlew verifyItemCounter`を使用してください。
+macOS・Linuxでは`bash ./gradlew verifyItemCounter`・`bash ./gradlew verifyHudPosition`を使用してください。
 
 実際のMinecraftインベントリを使い、二重加算防止、別アイテムの除外、オフハンド・装備欄、カスタム名・耐久値の違い、内容変更、素手、最大スタック数64・16・1、満杯のインベントリを検証します。
 
+HUD配置のテストでは、画面サイズとパネル幅を変えた際の四隅の座標、小さい画面で負の座標にならないこと、位置切替が一巡することを検証します。
+
 ### ダウンロード用JARの公開
 
-プロジェクトをビルドし、生成した`build/libs/moris_item_counter-1.0.0.jar`を[GitHub Release](https://github.com/Taiju33/Mori-s-Item-Counter/releases)の添付ファイルとして追加して、リリースを公開します。リリースノートには対応するMinecraft・Forgeのバージョンを記載してください。上記のダウンロードリンクは最新の公開済みリリースを指すため、利用者がダウンロードできるようJARを添付する必要があります。
+プロジェクトをビルドし、生成した`build/libs/moris_item_counter-1.0.1.jar`を[GitHub Release](https://github.com/Taiju33/Mori-s-Item-Counter/releases)の添付ファイルとして追加して、リリースを公開します。リリースノートには対応するMinecraft・Forgeのバージョンを記載してください。上記のダウンロードリンクは最新の公開済みリリースを指すため、利用者がダウンロードできるようJARを添付する必要があります。
 
 ## プロジェクト構成
 
@@ -119,7 +134,9 @@ src/
 │   ├── java/com/mori/itemcounter/
 │   │   ├── ItemCounterClient.java
 │   │   ├── ItemCounterConfig.java
-│   │   ├── hud/ItemCounterHud.java
+│   │   ├── hud/
+│   │   │   ├── HudPosition.java
+│   │   │   └── ItemCounterHud.java
 │   │   └── service/ItemCountService.java
 │   └── resources/
 │       ├── META-INF/mods.toml
@@ -129,11 +146,14 @@ src/
 │           └── lang/
 │               ├── en_us.json
 │               └── ja_jp.json
-└── test/java/com/mori/itemcounter/service/
-    └── ItemCountServiceChecks.java
+└── test/java/com/mori/itemcounter/
+    ├── hud/HudPositionChecks.java
+    └── service/ItemCountServiceChecks.java
 ```
 
 ## 動作確認
+
+1.0.1はビルドと集計・HUD配置の自動テストを確認済みです。Oキーによる切替、再起動後の位置保存、実際のゲーム画面での四隅表示は手動では未検証です。以下のゲーム内確認記録は1.0.0時点のものです。
 
 2026年12月11日に、開発用クライアントのシングルプレイで確認しました。石130個からドロップ後の129個への更新、オフハンドの集計、素手での非表示、持ち替え、エンダーパール17個の「1スタック＋1個」への換算、日本語・英語表示、I・F1キーによる表示切替、チャット入力、再起動後の表示状態の維持を確認済みです。
 
@@ -149,6 +169,7 @@ src/
 6. Iキーでの切替、キー再割り当て、再起動後の状態保存を確認します。チャット入力で表示状態が変わらないことも確認します。
 7. 言語をEnglish (US)・日本語に切り替え、HUD・キー割り当ての説明・切替メッセージを確認します。
 8. GUIスケールとウィンドウサイズを変更し、長いアイテム名が表示可能な幅に収まることを確認します。
+9. Oキーで四隅へ切り替え、位置変更キーの再割り当て、日本語・英語の位置表示、チャット中の入力無効化、再起動後の位置保存を確認します。各位置でGUIスケール・ウィンドウサイズを変更し、長い名前のアイテムへ持ち替えて画面内に収まることも確認します。
 
 ## ライセンス
 

@@ -28,6 +28,9 @@ public final class ItemCounterClient {
     /** 表示切替用のキー。キー登録イベントが発生するまでは未初期化。 */
     private KeyMapping toggleKey;
 
+    /** 表示位置を四隅で順番に切り替えるキー。 */
+    private KeyMapping positionKey;
+
     /** 設定ファイルと、各機能を呼び出すイベントの処理を登録する。 */
     public ItemCounterClient(FMLJavaModLoadingContext context) {
         // 表示状態をクライアント用の設定ファイルへ保存できるようにする。
@@ -48,6 +51,10 @@ public final class ItemCounterClient {
         toggleKey = new KeyMapping("key.moris_item_counter.toggle", KeyConflictContext.IN_GAME,
                 InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_I, category, 0);
         event.register(toggleKey);
+
+        positionKey = new KeyMapping("key.moris_item_counter.position", KeyConflictContext.IN_GAME,
+                InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category, 0);
+        event.register(positionKey);
     }
 
     /** 通常のHUDと一緒に描画するカウンター用のレイヤーを追加する。 */
@@ -57,10 +64,10 @@ public final class ItemCounterClient {
                 Identifier.fromNamespaceAndPath(MOD_ID, "counter"), new ItemCounterHud());
     }
 
-    /** クライアントの各ティック終了時に、表示切替キーの押下を処理する。 */
+    /** クライアントの各ティック終了時に、表示・位置切替キーの押下を処理する。 */
     private void onClientTick(TickEvent.ClientTickEvent.Post event) {
         // 起動途中など、キー登録がまだ終わっていない場合は処理しない。
-        if (toggleKey == null) {
+        if (toggleKey == null || positionKey == null) {
             return;
         }
         var minecraft = Minecraft.getInstance();
@@ -79,6 +86,16 @@ public final class ItemCounterClient {
                 minecraft.player.displayClientMessage(Component.translatable(visible
                         ? "message.moris_item_counter.enabled"
                         : "message.moris_item_counter.disabled"), true);
+            }
+        }
+
+        while (positionKey.consumeClick()) {
+            if (minecraft.player != null && minecraft.screen == null) {
+                var position = ItemCounterConfig.HUD_POSITION.get().next();
+                ItemCounterConfig.HUD_POSITION.set(position);
+                ItemCounterConfig.SPEC.save();
+                minecraft.player.displayClientMessage(Component.translatable(
+                        "message.moris_item_counter.position", Component.translatable(position.translationKey())), true);
             }
         }
     }
